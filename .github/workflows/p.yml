@@ -1,0 +1,42 @@
+name: p
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        default: 'spray'
+      email:
+        default: ''
+      start:
+        default: '0'
+      per:
+        default: '6'
+      delay:
+        default: '0.8'
+      rl_sleep:
+        default: '18'
+      rl_tries:
+        default: '4'
+      budget_s:
+        default: '600'
+      label:
+        default: ''
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_EMAIL: ${{ github.event.inputs.email }}
+          IN_START: ${{ github.event.inputs.start }}
+          IN_PER: ${{ github.event.inputs.per }}
+          IN_DELAY: ${{ github.event.inputs.delay }}
+          IN_RL_SLEEP: ${{ github.event.inputs.rl_sleep }}
+          IN_RL_TRIES: ${{ github.event.inputs.rl_tries }}
+          IN_BUDGET_S: ${{ github.event.inputs.budget_s }}
+          IN_LABEL: ${{ github.event.inputs.label }}
+        run: |
+          cd probe
+          python3 probe.py
